@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-brand-primary: #0ea5e9;
+  --color-brand-secondary: #0284c7;
+  --color-brand-dark: #0f172a;
+  --color-brand-light: #f8fafc;
+  --color-brand-muted: #64748b;
+  
+  --animate-infinite-scroll: infinite-scroll 25s linear infinite;
+
+  @keyframes infinite-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans bg-white text-brand-dark antialiased overflow-x-hidden;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Cfilter id='noiseFilter'%3%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3%3C/filter%3%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3%3C/svg%3");
+    background-repeat: repeat;
+    background-size: 200px;
+    background-color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .bg-noise {
+    position: relative;
+  }
+  .bg-noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3%3Cfilter id='noiseFilter'%3%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3%3C/filter%3%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3%3C/svg%3");
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply text-sm font-medium text-brand-muted hover:text-brand-dark transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-brand-primary after:transition-all hover:after:w-full;
+  }
+
+  .btn-primary {
+    @apply px-8 py-3 bg-brand-primary text-white font-semibold rounded-full hover:bg-brand-secondary transition-all shadow-lg shadow-brand-primary/20 hover:-translate-y-1;
+  }
+
+  .btn-outline {
+    @apply px-8 py-3 bg-white text-brand-primary border-2 border-brand-primary font-semibold rounded-full hover:bg-brand-light transition-all hover:-translate-y-1;
+  }
+
+  .glass-card {
+    @apply bg-white border border-slate-100 rounded-3xl p-8 shadow-xl shadow-slate-200/50 hover:shadow-2xl transition-all duration-300;
+  }
+
+  .section-heading {
+    @apply text-4xl md:text-5xl font-extrabold text-brand-dark mb-12 tracking-tight;
+  }
+}
